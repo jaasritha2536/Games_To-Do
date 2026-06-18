@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Rock Paper Scissors</title>
+
+    <style>
+        body {
+            background: #111827;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+        
+        .container {
+            margin-top: 120px;
+        }
+        
+        button {
+            padding: 15px 25px;
+            margin: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        button:hover {
+            background: #1d4ed8;
+        }
+        
+        #result {
+            margin-top: 30px;
+            font-size: 24px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Rock Paper Scissors</h1>
+
+        <button onclick="playGame('Rock')">Rock</button>
+
+        <button onclick="playGame('Paper')">Paper</button>
+
+        <button onclick="playGame('Scissors')">Scissors</button>
+
+        <h2 id="result"></h2>
+
+    </div>
+
+    <script>
+        function playGame(userChoice) {
+
+            let choices = ["Rock", "Paper", "Scissors"];
+
+            let computerChoice =
+                choices[Math.floor(Math.random() * 3)];
+
+            let result = "";
+
+            if (userChoice === computerChoice) {
+
+                result = "Draw";
+
+            } else if (
+                (userChoice === "Rock" && computerChoice === "Scissors") ||
+                (userChoice === "Paper" && computerChoice === "Rock") ||
+                (userChoice === "Scissors" && computerChoice === "Paper")
+            ) {
+
+                result = "You Win";
+
+            } else {
+
+                result = "Computer Wins";
+
+            }
+
+            document.getElementById("result").innerHTML =
+                `
+    Your Choice : ${userChoice}<br><br>
+    Computer Choice : ${computerChoice}<br><br>
+    ${result}
+    `;
+        }
+    </script>
+
+</body>
+
+</html>
+```
